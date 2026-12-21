@@ -29,3 +29,37 @@ html.js-reveal .reveal.is-visible{opacity:1;transform:translateY(0)}
   .orbit-one,.orbit-two,.orbit-three,.orb-shell:before,.hero-visual{animation:none}
   html.js-reveal .reveal{opacity:1;transform:none;transition:none}
 }
+/* ---- 3D for Independent ventures + Team (2026-12-22, owner follow-up) ----
+   Same lesson as the hero fix: continuous CSS keyframes, never hover-gated,
+   so the motion runs on touch devices too. Transform order matters: the
+   Z-rotation must be LEFTMOST so the tilted ellipse visibly spins (a
+   rightmost in-plane rotate of a circle is invisible). Keyframes start at
+   0deg so the first frame matches the static base appearance. */
+/* Venture art: the two orbit rings spin in 3D; the orb bobs gently. */
+.venture-art:before{animation:venture-ring-a 24s linear infinite}
+.venture-art span{animation:venture-ring-b 30s linear infinite reverse}
+.venture-art:after{animation:venture-orb-bob 5s ease-in-out infinite}
+@keyframes venture-ring-a{from{transform:rotate(0deg) rotateX(65deg)}to{transform:rotate(360deg) rotateX(65deg)}}
+@keyframes venture-ring-b{from{transform:rotate(0deg) rotateY(65deg)}to{transform:rotate(360deg) rotateY(65deg)}}
+@keyframes venture-orb-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* Stagger the four cards so they don't move in perfect sync. */
+.venture-card:nth-child(2) .venture-art:before{animation-duration:28s}
+.venture-card:nth-child(2) .venture-art span{animation-duration:34s}
+.venture-card:nth-child(2) .venture-art:after{animation-duration:5.6s}
+.venture-card:nth-child(3) .venture-art:before{animation-duration:22s}
+.venture-card:nth-child(3) .venture-art span{animation-duration:28s}
+.venture-card:nth-child(3) .venture-art:after{animation-duration:4.6s}
+.venture-card:nth-child(4) .venture-art:before{animation-duration:26s}
+.venture-card:nth-child(4) .venture-art span{animation-duration:32s}
+.venture-card:nth-child(4) .venture-art:after{animation-duration:5.3s}
+/* Team monogram: the orbit ellipse sweeps around the monogram; the
+   monogram breathes gently. */
+.team-monogram:after{animation:team-orbit 28s linear infinite}
+.team-card:nth-child(2) .team-monogram:after{animation-duration:32s;animation-direction:reverse}
+.team-monogram{animation:team-breathe 6s ease-in-out infinite}
+@keyframes team-orbit{from{transform:rotate(-35deg)}to{transform:rotate(325deg)}}
+@keyframes team-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+/* Reduced motion: stop all of it. */
+@media(prefers-reduced-motion:reduce){
+  .venture-art:before,.venture-art span,.venture-art:after,.team-monogram:after,.team-monogram{animation:none}
+}

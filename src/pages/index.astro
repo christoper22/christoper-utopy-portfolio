@@ -97,7 +97,7 @@ const capabilities = [
           <div class="section-heading"><span class="section-index">02 / SELECTED WORK</span><span class="section-rule"></span><span class="section-meta">SYSTEMS THAT SERVE A PURPOSE</span></div>
           <div class="section-intro"><div><p class="overline">FROM COMPLEX TO CLEAR</p><h2 id="work-title">Work that<br /><em>works.</em></h2></div><p>Selected systems and independent products. Each is rooted in the same idea: technology should make operations simpler.</p></div>
           <div class="work-heading"><span>PROFESSIONAL SYSTEMS</span><span>01 — 03</span></div>
-          <div class="project-list">
+          <div class="project-list reveal-group">
             {professionalProjects.map((project) => <article class="project-row">
               <span class="project-num">{project.number}</span>
               <div class="project-main"><span class="project-kind">{project.kind}</span><h3>{project.title}</h3><p>{project.description}</p><div class="tags">{project.tags.map((tag) => <span>{tag}</span>)}</div></div>
@@ -105,7 +105,7 @@ const capabilities = [
             </article>)}
           </div>
           <div class="independent-head"><div><p class="overline">BUILT BEYOND THE BRIEF</p><h3>Independent <em>ventures.</em></h3></div><p>Live digital products and experiences connected to my work with Utopy.</p></div>
-          <div class="venture-grid">
+          <div class="venture-grid reveal-group">
             {independentProjects.map((project) => <a class="venture-card" href={project.url} target="_blank" rel="noreferrer" aria-label={`Visit ${project.title} (opens in new tab)`}><span class="venture-top"><small>{project.index} / LIVE PROJECT</small><span aria-hidden="true">↗</span></span><span class="venture-art" aria-hidden="true"><span></span></span><span class="venture-bottom"><strong>{project.title}</strong><small>{project.kind}</small></span></a>)}
           </div>
         </section>
@@ -127,13 +127,17 @@ const capabilities = [
       <footer><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span></span><span>CFW<span class="brand-period">.</span></span></a><span>CHRISTOPER FEBIAN WIJAYA × UTOPY</span><a href="#top">BACK TO TOP ↑</a></footer>
     </div>
     <script>
-      // Scroll reveal (motion fix 2026-12-22). Content is hidden ONLY when
-      // this script runs AND motion is allowed: it adds `js-reveal` to
-      // <html>, and the CSS hides `.reveal` only under that class. Without
-      // JS, or with prefers-reduced-motion, everything stays visible.
+      // Scroll reveal (motion fix 2026-12-22; card entrance 2026-12-22).
+      // Content is hidden ONLY when this script runs AND motion is
+      // allowed: it adds `js-reveal` to <html>, and the CSS hides
+      // `.reveal` / `.reveal-group` only under that class. Without JS,
+      // or with prefers-reduced-motion, everything stays visible.
+      // `.reveal` is a whole section; `.reveal-group` is a card group
+      // observed separately so its cards animate when THEY enter the
+      // viewport (the venture cards sit below the fold of their section).
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('js-reveal');
-        const revealEls = document.querySelectorAll('.reveal');
+        const revealEls = document.querySelectorAll('.reveal, .reveal-group');
         if ('IntersectionObserver' in window) {
           const io = new IntersectionObserver((entries) => {
             for (const entry of entries) {
